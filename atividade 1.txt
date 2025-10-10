@@ -1,0 +1,15 @@
+ong-plataforma/
+├── index.html
+├── projetos.html
+├── cadastro.html
+├── css/
+│   ├── style.css
+│   └── form.css
+├── js/
+│   └── scripts.js
+└── img/
+    ├── logo.png
+    ├── hero-bg.jpg
+    ├── projeto1.jpg
+    ├── projeto2.jpg
+    └── equipe.jpg

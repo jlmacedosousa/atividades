@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONG Esperança Viva - Transformando Vidas</title>
+    <style>
+        /* Reset e configurações básicas */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2E8B57;
+            --primary-dark: #1e6b42;
+            --secondary-color: #FF6B35;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --gray-color: #6c757d;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #fff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+        }
+
+        /* Botões */
+        .btn-primary, .btn-secondary {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), #2E8B57;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Page Header */
+        .page-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        /* Seções gerais */
+        section {
+            padding: 80px 0;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--light-color);
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        /* Sobre */
+        .sobre-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .sobre-content article {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .sobre-content ul {
+            padding-left: 20px;
+        }
+
+        .sobre-content li {
+            margin-bottom: 8px;
+        }
+
+        /* História */
+        .historia-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .historia-content img {
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            max-width: 100%;
+            height: auto;
+        }
+
+        .historia-content p {
+            margin-bottom: 15px;
+        }
+
+        /* Contato */
+        .contato-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        address p {
+            margin-bottom: 10px;
+        }
+
+        /* Projetos */
+        .projetos-grid, .doacoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .projeto-card, .doacao-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: transform 0.3s;
+        }
+
+        .projeto-card:hover, .doacao-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .projeto-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #e9ecef;
+        }
+
+        .projeto-card-content, .doacao-card {
+            padding: 20px;
+        }
+
+        .projeto-card ul, .transparencia ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .projeto-card li, .transparencia li {
+            margin-bottom: 8px;
+        }
+
+        /* Transparência */
+        .transparencia-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .metricas strong {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .documentos a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .documentos a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .social-links a {
+            color: white;
+            margin-left: 15px;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Estilos específicos para formulários */
+        .cadastro-form {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        form {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        fieldset {
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        legend {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            padding: 0 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(46, 139, 87, 0.2);
+        }
+
+        input:invalid:not(:focus):not(:placeholder-shown) {
+            border-color: #dc3545;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        input:invalid:not(:focus):not(:placeholder-shown) + .error-message {
+            display: block;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .radio-group input {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+            }
+            
+            nav li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .historia-content {
+                flex-direction: column;
+            }
+            
+            .historia-content img {
+                width: 100%;
+            }
+            
+            footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .social-links {
+                margin-top: 15px;
+            }
+            
+            .social-links a {
+                margin: 0 8px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+            }
+        }
+
+        /* Utilitários para imagens placeholder */
+        .placeholder-img {
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navegação -->
+    <header>
+        <div class="container">
+            <a href="#inicio" class="logo">ONG Esperança Viva</a>
+            <nav>
+                <ul>
+                    <li><a href="#inicio" class="active">Início</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#cadastro">Cadastre-se</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main>
+        <!-- Página Inicial -->
+        <section id="inicio">
+            <div class="hero">
+                <div class="container">
+                    <h1>Transformando Vidas, Construindo Futuros</h1>
+                    <p>Há mais de 15 anos atuando em comunidades carentes com projetos de educação, saúde e desenvolvimento social</p>
+                    <a href="#cadastro" class="btn-primary">Junte-se a nós</a>
+                </div>
+            </div>
+
+            <div class="sobre">
+                <div class="container">
+                    <h2>Sobre Nossa Organização</h2>
+                    <div class="sobre-content">
+                        <article>
+                            <h3>Nossa Missão</h3>
+                            <p>Promover o desenvolvimento humano integral através de ações educativas, assistenciais e de inclusão social, garantindo dignidade e oportunidades para pessoas em situação de vulnerabilidade.</p>
+                        </article>
+                        <article>
+                            <h3>Nossa Visão</h3>
+                            <p>Ser referência nacional em transformação social, construindo uma sociedade mais justa e igualitária onde todas as pessoas tenham acesso a direitos fundamentais e oportunidades de crescimento.</p>
+                        </article>
+                        <article>
+                            <h3>Nossos Valores</h3>
+                            <ul>
+                                <li>Ética e transparência</li>
+                                <li>Compromisso com resultados</li>
+                                <li>Respeito à diversidade</li>
+                                <li>Sustentabilidade</li>
+                                <li>Trabalho em equipe</li>
+                            </ul>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <div class="historia">
+                <div class="container">
+                    <h2>Nossa História</h2>
+                    <div class="historia-content">
+                        <div class="placeholder-img" style="width: 400px; height: 300px;">IMAGEM DA EQUIPE</div>
+                        <div>
+                            <p>Fundada em 2008 por um grupo de amigos sensibilizados com a realidade das comunidades periféricas, a ONG Esperança Viva começou com ações pontais de distribuição de alimentos e roupas.</p>
+                            <p>Com o tempo, percebemos que era necessário ir além do assistencialismo e implementar projetos transformadores que gerassem autonomia e desenvolvimento sustentável.</p>
+                            <p>Hoje, atendemos mais de 5.000 pessoas diretamente através de nossos 12 projetos em 3 estados brasileiros, com uma equipe de 45 colaboradores e mais de 300 voluntários.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contato">
+                <div class="container">
+                    <h2>Entre em Contato</h2>
+                    <div class="contato-info">
+                        <address>
+                            <p><strong>Endereço:</strong> Rua das Flores, 123 - Centro, São Paulo/SP</p>
+                            <p><strong>Telefone:</strong> (11) 3456-7890</p>
+                            <p><strong>E-mail:</strong> contato@ongesperancaviva.org.br</p>
+                        </address>
+                        <div class="horario">
+                            <h3>Horário de Funcionamento</h3>
+                            <p>Segunda a Sexta: 8h às 18h</p>
+                            <p>Sábado: 8h às 12h (atendimento apenas para doações)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Projetos -->
+        <section id="projetos" style="display: none;">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Nossos Projetos</h1>
+                    <p>Conheça nossas iniciativas e descubra como você pode fazer a diferença</p>
+                </div>
+            </div>
+
+            <div class="voluntariado">
+                <div class="container">
+                    <h2>Voluntariado</h2>
+                    <p>Junte-se ao nosso time de voluntários e contribua para transformar realidades. Temos oportunidades para diferentes habilidades e disponibilidades.</p>
+                    
+                    <div class="projetos-grid">
+                        <article class="projeto-card">
+                            <div class="placeholder-img" style="height: 200px;">EDUCAÇÃO QUE TRANSFORMA</div>
+                            <div class="projeto-card-content">
+                                <h3>Educação que Transforma</h3>
+                                <p>Aulas de reforço escolar para crianças e adolescentes em situação de vulnerabilidade.</p>
+                                <ul>
+                                    <li><strong>Horários:</strong> Segunda a sexta, 14h-17h</li>
+                                    <li><strong>Local:</strong> Comunidade Jardim São Luís</li>
+                                    <li><strong>Vagas:</strong> 15 voluntários</li>
+                                </ul>
+                                <a href="#cadastro" class="btn-secondary">Quero ser voluntário</a>
+                            </div>
+                        </article>
+
+                        <article class="projeto-card">
+                            <div class="placeholder-img" style="height: 200px;">CAPACITAÇÃO PROFISSIONAL</div>
+                            <div class="projeto-card-content">
+                                <h3>Capacitação Profissional</h3>
+                                <p>Oficinas de capacitação para jovens e adultos em busca de inserção no mercado de trabalho.</p>
+                                <ul>
+                                    <li><strong>Horários:</strong> Sábados, 8h-12h</li>
+                                    <li><strong>Local:</strong> Sede da ONG</li>
+                                    <li><strong>Vagas:</strong> 8 voluntários</li>
+                                </ul>
+                                <a href="#cadastro" class="btn-secondary">Quero ser voluntário</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <div class="doacoes">
+                <div class="container">
+                    <h2>Como Doar</h2>
+                    <p>Sua doação é fundamental para mantermos nossos projetos e ampliarmos nosso alcance. Veja as formas de contribuir:</p>
+                    
+                    <div class="doacoes-grid">
+                        <article class="doacao-card">
+                            <h3>Doação Única</h3>
+                            <p>Contribua com qualquer valor de forma pontual para nossos projetos.</p>
+                            <a href="#" class="btn-primary">Doar Agora</a>
+                        </article>
+
+                        <article class="doacao-card">
+                            <h3>Doação Mensal</h3>
+                            <p>Torne-se um doador recorrente e nos ajude a planejar ações de longo prazo.</p>
+                            <a href="#" class="btn-primary">Doar Mensalmente</a>
+                        </article>
+
+                        <article class="doacao-card">
+                            <h3>Doação de Bens</h3>
+                            <p>Aceitamos doações de roupas, alimentos não perecíveis, materiais escolares e de higiene.</p>
+                            <a href="#cadastro" class="btn-secondary">Agendar Entrega</a>
+                        </article>
+                    </div>
+                </div>
+            </div>
+
+            <div class="transparencia">
+                <div class="container">
+                    <h2>Transparência</h2>
+                    <p>Acreditamos que a transparência é fundamental para construir relações de confiança com nossos apoiadores.</p>
+                    
+                    <div class="transparencia-content">
+                        <div class="metricas">
+                            <h3>Nossos Números</h3>
+                            <ul>
+                                <li><strong>5.200+</strong> pessoas atendidas</li>
+                                <li><strong>12</strong> projetos ativos</li>
+                                <li><strong>89%</strong> dos recursos aplicados diretamente nos projetos</li>
+                                <li><strong>R$ 2,3 milhões</strong> arrecadados em 2022</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="documentos">
+                            <h3>Documentos Públicos</h3>
+                            <ul>
+                                <li><a href="#">Relatório Anual 2022</a></li>
+                                <li><a href="#">Prestação de Contas 2022</a></li>
+                                <li><a href="#">Estatuto Social</a></li>
+                                <li><a href="#">Certificado de Utilidade Pública</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Página de Cadastro -->
+        <section id="cadastro" style="display: none;">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Cadastre-se</h1>
+                    <p>Preencha o formulário abaixo para se cadastrar como voluntário, doador ou apoiador da nossa causa</p>
+                </div>
+            </div>
+
+            <div class="cadastro-form">
+                <div class="container">
+                    <form id="form-cadastro" novalidate>
+                        <fieldset>
+                            <legend>Informações Pessoais</legend>
+                            
+                            <div class="form-group">
+                                <label for="nome-completo">Nome Completo *</label>
+                                <input type="text" id="nome-completo" name="nome-completo" required minlength="5" maxlength="100">
+                                <span class="error-message">Por favor, insira seu nome completo</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">E-mail *</label>
+                                <input type="email" id="email" name="email" required>
+                                <span class="error-message">Por favor, insira um e-mail válido</span>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cpf">CPF *</label>
+                                    <input type="text" id="cpf" name="cpf" required pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" placeholder="000.000.000-00">
+                                    <span class="error-message">Por favor, insira um CPF válido</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="telefone">Telefone *</label>
+                                    <input type="tel" id="telefone" name="telefone" required pattern="\(\d{2}\)\s\d{4,5}-\d{4}" placeholder="(11) 99999-9999">
+                                    <span class="error-message">Por favor, insira um telefone válido</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="data-nascimento">Data de Nascimento *</label>
+                                <input type="date" id="data-nascimento" name="data-nascimento" required>
+                                <span class="error-message">Por favor, insira sua data de nascimento</span>
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Endereço</legend>
+                            
+                            <div class="form-group">
+                                <label for="cep">CEP *</label>
+                                <input type="text" id="cep" name="cep" required pattern="\d{5}-\d{3}" placeholder="00000-000">
+                                <span class="error-message">Por favor, insira um CEP válido</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="endereco">Endereço *</label>
+                                <input type="text" id="endereco" name="endereco" required>
+                                <span class="error-message">Por favor, insira seu endereço</span>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cidade">Cidade *</label>
+                                    <input type="text" id="cidade" name="cidade" required>
+                                    <span class="error-message">Por favor, insira sua cidade</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="estado">Estado *</label>
+                                    <select id="estado" name="estado" required>
+                                        <option value="">Selecione</option>
+                                        <option value="AC">Acre</option>
+                                        <option value="AL">Alagoas</option>
+                                        <option value="AP">Amapá</option>
+                                        <option value="AM">Amazonas</option>
+                                        <option value="BA">Bahia</option>
+                                        <option value="CE">Ceará</option>
+                                        <option value="DF">Distrito Federal</option>
+                                        <option value="ES">Espírito Santo</option>
+                                        <option value="GO">Goiás</option>
+                                        <option value="MA">Maranhão</option>
+                                        <option value="MT">Mato Grosso</option>
+                                        <option value="MS">Mato Grosso do Sul</option>
+                                        <option value="MG">Minas Gerais</option>
+                                        <option value="PA">Pará</option>
+                                        <option value="PB">Paraíba</option>
+                                        <option value="PR">Paraná</option>
+                                        <option value="PE">Pernambuco</option>
+                                        <option value="PI">Piauí</option>
+                                        <option value="RJ">Rio de Janeiro</option>
+                                        <option value="RN">Rio Grande do Norte</option>
+                                        <option value="RS">Rio Grande do Sul</option>
+                                        <option value="RO">Rondônia</option>
+                                        <option value="RR">Roraima</option>
+                                        <option value="SC">Santa Catarina</option>
+                                        <option value="SP">São Paulo</option>
+                                        <option value="SE">Sergipe</option>
+                                        <option value="TO">Tocantins</option>
+                                    </select>
+                                    <span class="error-message">Por favor, selecione seu estado</span>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>Como você gostaria de participar?</legend>
+                            
+                            <div class="form-group">
+                                <label>Tipo de Participação *</label>
+                                <div class="radio-group">
+                                    <label>
+                                        <input type="radio" name="participacao" value="voluntario" required>
+                                        Voluntário
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="participacao" value="doador">
+                                        Doador
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="participacao" value="ambos">
+                                        Ambos
+                                    </label>
+                                </div>
+                                <span class="error-message">Por favor, selecione como gostaria de participar</span>
+                            </div>
+
+                            <div class="form-group" id="area-interesse-group" style="display: none;">
+                                <label for="area-interesse">Área de Interesse (para voluntários)</label>
+                                <select id="area-interesse" name="area-interesse">
+                                    <option value="">Selecione</option>
+                                    <option value="educacao">Educação</option>
+                                    <option value="saude">Saúde</option>
+                                    <option value="administrativo">Administrativo</option>
+                                    <option value="eventos">Eventos</option>
+                                    <option value="comunicacao">Comunicação</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mensagem">Mensagem (opcional)</label>
+                                <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte-nos um pouco sobre você e suas motivações..."></textarea>
+                            </div>
+                        </fieldset>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Enviar Cadastro</button>
+                            <button type="reset" class="btn-secondary">Limpar Formulário</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 ONG Esperança Viva. Todos os direitos reservados.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook">Facebook</a>
+                <a href="#" aria-label="Instagram">Instagram</a>
+                <a href="#" aria-label="YouTube">YouTube</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navegação entre páginas
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mostrar página inicial por padrão
+            showPage('inicio');
+            
+            // Configurar navegação
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('href').substring(1);
+                    showPage(targetPage);
+                    
+                    // Atualizar estado ativo na navegação
+                    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Máscaras para os campos do formulário
+            // Máscara para CPF
+            const cpfInput = document.getElementById('cpf');
+            if (cpfInput) {
+                cpfInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length > 11) value = value.substring(0, 11);
+                    
+                    if (value.length <= 11) {
+                        value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                        value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                        value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+                    }
+                    
+                    e.target.value = value;
+                });
+            }
+            
+            // Máscara para telefone
+            const telefoneInput = document.getElementById('telefone');
+            if (telefoneInput) {
+                telefoneInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length > 11) value = value.substring(0, 11);
+                    
+                    if (value.length <= 11) {
+                        if (value.length <= 2) {
+                            value = value.replace(/(\d{0,2})/, '($1');
+                        } else if (value.length <= 6) {
+                            value = value.replace(/(\d{2})(\d{0,4})/, '($1) $2');
+                        } else if (value.length <= 10) {
+                            value = value.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+                        } else {
+                            value = value.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
+                        }
+                    }
+                    
+                    e.target.value = value;
+                });
+            }
+            
+            // Máscara para CEP
+            const cepInput = document.getElementById('cep');
+            if (cepInput) {
+                cepInput.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length > 8) value = value.substring(0, 8);
+                    
+                    if (value.length > 5) {
+                        value = value.replace(/(\d{5})(\d)/, '$1-$2');
+                    }
+                    
+                    e.target.value = value;
+                });
+            }
+            
+            // Mostrar/ocultar área de interesse baseado no tipo de participação
+            const participacaoRadios = document.querySelectorAll('input[name="participacao"]');
+            const areaInteresseGroup = document.getElementById('area-interesse-group');
+            
+            participacaoRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    if (this.value === 'voluntario' || this.value === 'ambos') {
+                        areaInteresseGroup.style.display = 'block';
+                        document.getElementById('area-interesse').setAttribute('required', 'required');
+                    } else {
+                        areaInteresseGroup.style.display = 'none';
+                        document.getElementById('area-interesse').removeAttribute('required');
+                    }
+                });
+            });
+            
+            // Validação do formulário
+            const form = document.getElementById('form-cadastro');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Validação customizada pode ser adicionada aqui
+                    // Por enquanto, usaremos a validação nativa do HTML5
+                    
+                    if (this.checkValidity()) {
+                        // Simulação de envio bem-sucedido
+                        alert('Cadastro enviado com sucesso! Entraremos em contato em breve.');
+                        this.reset();
+                        showPage('inicio');
+                        document.querySelector('nav a[href="#inicio"]').classList.add('active');
+                        document.querySelector('nav a[href="#cadastro"]').classList.remove('active');
+                    } else {
+                        // Foca no primeiro campo inválido
+                        const firstInvalid = this.querySelector(':invalid');
+                        if (firstInvalid) {
+                            firstInvalid.focus();
+                        }
+                    }
+                });
+            }
+        });
+        
+        function showPage(pageId) {
+            // Esconder todas as páginas
+            document.querySelectorAll('main > section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Mostrar a página solicitada
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Rolar para o topo
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
